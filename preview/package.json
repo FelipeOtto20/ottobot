@@ -1,0 +1,11 @@
+{
+  "name": "ottobot-preview",
+  "private": true,
+  "scripts": {
+    "start": "node preview.cjs",
+    "check": "node preview.cjs --check"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

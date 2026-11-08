@@ -1,0 +1,14 @@
+# Never publish: the app's signing key (whoever has it can sign fake updates of the app)
+app/ottobot.keystore
+*.keystore
+*.jks
+
+# Build output (the APKs and firmware go to the GitHub releases)
+.ottobot-build/
+release/
+*.idsig
+*.apk
+*.aab
+ottobot-r8-mapping-*.txt
+preview/node_modules/
+preview/screenshots/

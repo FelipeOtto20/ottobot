@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar o Ottobot · Install Ottobot</title>
+<meta name="description" content="Grave o firmware do Ottobot na ESP32-C3 pelo navegador. Flash the Ottobot firmware to the ESP32-C3 from your browser.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
+<style>
+:root{color-scheme:dark;--bg:#0a0e17;--card:#152035;--line:#2e3a57;--text:#eaf0fa;--muted:#aebbd1;--eye:#4fe3ff;--warn:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 48px;display:grid;gap:20px}
+h1{margin:0;font-size:32px;line-height:1.2}h1 span{color:var(--eye)}
+h2{margin:0 0 4px;font-size:20px}
+p{margin:0;color:var(--muted)}
+a{color:var(--eye)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;align-content:start}
+.flag{font-size:28px;line-height:1}
+ol{margin:0;padding-left:20px;color:var(--muted)}li{margin:4px 0}li b{color:var(--text)}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--eye);color:#081622;font:700 16px system-ui,Arial;padding:12px 18px;cursor:pointer;width:100%}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(255,200,87,.08);border-radius:8px;color:var(--muted)}
+code{background:#0d1626;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>🤖 Otto<span>bot</span>: instalar · install</h1>
+    <p>Grave o firmware na ESP32-C3 direto pelo navegador, sem instalar nada no computador.<br>Flash the firmware to the ESP32-C3 straight from your browser, nothing to install.</p>
+  </div>
+
+  <div class="grid">
+    <section class="card" lang="pt-BR">
+      <span class="flag" aria-hidden="true">🇧🇷</span>
+      <h2>Português</h2>
+      <ol>
+        <li>Use o <b>Chrome</b> ou o <b>Edge</b> num computador.</li>
+        <li>Ligue o robô no computador com um <b>cabo USB-C de dados</b>.</li>
+        <li>Toque em <b>Instalar</b>, escolha a porta <b>USB JTAG/serial debug unit</b> e confirme.</li>
+        <li>Na primeira vez, aceite <b>apagar o dispositivo</b>. Para atualizar, não apague (mantém os ajustes).</li>
+        <li>Espere uns 2 minutos. Ele reinicia sozinho e abre os olhos.</li>
+      </ol>
+      <esp-web-install-button manifest="manifest-pt.json">
+        <button class="btn" slot="activate">Instalar em português</button>
+        <span slot="unsupported">Este navegador não grava placas. Use o Chrome ou o Edge num computador.</span>
+        <span slot="not-allowed">Abra esta página pelo endereço https.</span>
+      </esp-web-install-button>
+    </section>
+
+    <section class="card" lang="en">
+      <span class="flag" aria-hidden="true">🇺🇸</span>
+      <h2>English</h2>
+      <ol>
+        <li>Use <b>Chrome</b> or <b>Edge</b> on a computer.</li>
+        <li>Plug the robot into the computer with a <b>USB-C data cable</b>.</li>
+        <li>Click <b>Install</b>, pick the <b>USB JTAG/serial debug unit</b> port and confirm.</li>
+        <li>The first time, agree to <b>erase the device</b>. To update, do not erase (keeps the settings).</li>
+        <li>Wait about 2 minutes. He restarts by himself and opens his eyes.</li>
+      </ol>
+      <esp-web-install-button manifest="manifest-en.json">
+        <button class="btn" slot="activate">Install in English</button>
+        <span slot="unsupported">This browser cannot flash boards. Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Open this page over https.</span>
+      </esp-web-install-button>
+    </section>
+  </div>
+
+  <p class="note">
+    Nenhuma porta aparece? Troque o cabo (alguns só carregam) ou segure o botão <b>BOOT</b> da placa enquanto liga o cabo.
+    Depois: conecte o celular na rede <code>Ottobot-XXXX</code> (senha <code>ottobot1</code>) e siga o <a href="https://github.com/FelipeOtto20/ottobot/blob/main/INSTALAR.md">passo a passo</a>.<br>
+    No port shows up? Try another cable (some only charge) or hold the board's <b>BOOT</b> button while plugging it in.
+    Then connect your phone to the <code>Ottobot-XXXX</code> network (password <code>ottobot1</code>) and follow the <a href="https://github.com/FelipeOtto20/ottobot/blob/main/INSTALL.md">step-by-step guide</a>.
+  </p>
+  <p>Ottobot é um remix do <a href="https://makerworld.com/pt/models/1941340">MONSTRIX</a> de Igor Belyi (CC BY-SA). · <a href="https://github.com/FelipeOtto20/ottobot">GitHub</a></p>
+</main>
+</body>
+</html>

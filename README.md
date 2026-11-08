@@ -13,6 +13,10 @@ Um robozinho de mesa emocional: dois olhos animados numa telinha OLED, um sensor
 
 **⬇ [Baixe a versão mais nova (firmware + app Android)](https://github.com/FelipeOtto20/ottobot/releases/latest)**
 
+**💾 [Como instalar o código na ESP32: passo a passo](INSTALAR.md)**, pelo [instalador web](https://felipeotto20.github.io/ottobot/instalar/) (sem instalar programas) ou pelo Arduino IDE.
+
+**🇺🇸 English:** the robot and the app also come in English. See the [install guide in English](INSTALL.md).
+
 **🟦 Também existe uma versão com tela de toque colorida de 480 × 480 e o Diamond Rush original: [veja aqui](#ottobot-com-tela-480-esp32-s3)**
 
 ---
@@ -287,11 +291,20 @@ O clássico de celular da Gameloft (2006) rodando o jogo Java original dentro da
 
 A tela fica presa com mini parafusos.
 
-Bibliotecas: Adafruit SSD1306 e GFX, [FluxGarage RoboEyes](https://github.com/FluxGarage/RoboEyes) 1.1.1, MPU6050_light. Placa: ESP32 core 3.3, partição "Minimal SPIFFS (com OTA)".
+Bibliotecas: Adafruit SSD1306 e GFX, [FluxGarage RoboEyes](https://github.com/FluxGarage/RoboEyes) 1.1.1, MPU6050_light. Placa: ESP32 core 3.3, partição "Minimal SPIFFS (com OTA)". O passo a passo completo está em [INSTALAR.md](INSTALAR.md).
+
+| Pasta | O que tem |
+|---|---|
+| `ottobot/` | firmware do robô em português (abra `ottobot.ino` no Arduino IDE) |
+| `ottobot_en/` | firmware em inglês, gerado por `build-en.cjs` (não edite à mão) |
+| `app/` | app Android (WebView + Java, montado sem Gradle por `build-apk.js`) |
+| `ottobot-lab.html` | simulador e catálogo de telas (o mesmo do site) |
+| `en.cjs`, `en-app.cjs` | traduções para inglês |
+| `docs/instalar/` | instalador web (ESP Web Tools) |
 
 ## Conectar
 
-1. Conecte o celular no Wi-Fi **Ottobot** (senha padrão `ottobot1`; troque no app) e a página abre sozinha, ou abra `http://192.168.4.1`.
+1. Conecte o celular no Wi-Fi **Ottobot-XXXX** (senha padrão `ottobot1`; troque no app) e a página abre sozinha, ou abra `http://192.168.4.1`.
 2. Pela página ou pelo app, coloque o robô no Wi-Fi de casa: aí é só abrir `http://ottobot.local` sem sair da sua internet.
 
 Para quem quiser mexer, o robô tem uma API HTTP simples: `/api/state`, `/api/config`, `/api/do`, `/api/show`, `/api/say`, `/api/song`, `/api/diary`, `/api/jokes`, `/api/buy`, `/api/update`.

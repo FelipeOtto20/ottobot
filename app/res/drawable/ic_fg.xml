@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ottobot's face: a dark screen with two glowing rounded eyes (108 dp adaptive icon, art inside the 66 dp safe zone) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#05070C"
+        android:pathData="M33,36 h42 a9,9 0 0 1 9,9 v20 a9,9 0 0 1 -9,9 h-42 a9,9 0 0 1 -9,-9 v-20 a9,9 0 0 1 9,-9 z" />
+    <path android:fillColor="#4FE3FF"
+        android:pathData="M37,44 h10 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-10 a4,4 0 0 1 -4,-4 v-14 a4,4 0 0 1 4,-4 z" />
+    <path android:fillColor="#4FE3FF"
+        android:pathData="M61,44 h10 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-10 a4,4 0 0 1 -4,-4 v-14 a4,4 0 0 1 4,-4 z" />
+    <path android:fillColor="#FF5C8A"
+        android:pathData="M54,30.5 c-1.2,-2.2 -4.6,-2 -4.6,0.8 c0,2.2 2.8,3.8 4.6,5.2 c1.8,-1.4 4.6,-3 4.6,-5.2 c0,-2.8 -3.4,-3 -4.6,-0.8 z" />
+</vector>
