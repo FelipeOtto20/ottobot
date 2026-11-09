@@ -65,7 +65,30 @@ code{background:#0d1626;border:1px solid var(--line);border-radius:6px;padding:1
         <span slot="not-allowed">Open this page over https.</span>
       </esp-web-install-button>
     </section>
+
+    <section class="card" lang="tr">
+      <span class="flag" aria-hidden="true">🇹🇷</span>
+      <h2>Türkçe</h2>
+      <ol>
+        <li>Bilgisayarda <b>Chrome</b> ya da <b>Edge</b> kullanın.</li>
+        <li>Robotu bilgisayara <b>veri taşıyan bir USB-C kablosuyla</b> bağlayın.</li>
+        <li><b>Kur</b>’a tıklayın, <b>USB JTAG/serial debug unit</b> portunu seçin ve onaylayın.</li>
+        <li>İlk seferde <b>cihazı silmeyi</b> kabul edin. Güncellerken silmeyin (ayarlar kalır).</li>
+        <li>Yaklaşık 2 dakika bekleyin. Kendiliğinden yeniden başlar ve gözlerini açar.</li>
+      </ol>
+      <esp-web-install-button manifest="manifest-tr.json">
+        <button class="btn" slot="activate">Türkçe kur</button>
+        <span slot="unsupported">Bu tarayıcı kart yazamaz. Bilgisayarda Chrome ya da Edge kullanın.</span>
+        <span slot="not-allowed">Bu sayfayı https adresinden açın.</span>
+      </esp-web-install-button>
+      <p>Uygulama (APK): <a href="https://github.com/FelipeOtto20/ottobot/releases/latest/download/ottobot-tr.apk">ottobot-tr.apk</a></p>
+    </section>
   </div>
+
+  <p class="note">
+    Tem a placa com tela de 4" 480×480 (ESP32-S3)? Ela tem um instalador próprio: <a href="480/">instalar o Ottobot 480</a>.<br>
+    Got the 4" 480×480 screen board (ESP32-S3)? It has its own installer: <a href="480/">install Ottobot 480</a>.
+  </p>
 
   <p class="note">
     Nenhuma porta aparece? Troque o cabo (alguns só carregam) ou segure o botão <b>BOOT</b> da placa enquanto liga o cabo.

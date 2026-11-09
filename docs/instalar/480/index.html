@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar o Ottobot 480 · Install Ottobot 480</title>
+<meta name="description" content="Grave o Ottobot na placa ESP32-S3 com tela de toque 480x480 (ESP32-4848S040) pelo navegador.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
+<style>
+:root{color-scheme:dark;--bg:#0a0e17;--card:#152035;--line:#2e3a57;--text:#eaf0fa;--muted:#aebbd1;--eye:#4fe3ff;--warn:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 48px;display:grid;gap:20px}
+h1{margin:0;font-size:32px;line-height:1.2}h1 span{color:var(--eye)}
+h2{margin:0 0 4px;font-size:20px}
+p{margin:0;color:var(--muted)}
+a{color:var(--eye)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;align-content:start}
+.flag{font-size:28px;line-height:1}
+ol,ul{margin:0;padding-left:20px;color:var(--muted)}li{margin:4px 0}li b{color:var(--text)}
+table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top;color:var(--muted)}td:first-child{color:var(--text);white-space:nowrap}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--eye);color:#081622;font:700 16px system-ui,Arial;padding:12px 18px;cursor:pointer;width:100%}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(255,200,87,.08);border-radius:8px;color:var(--muted)}
+code{background:#0d1626;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>🤖 Otto<span>bot</span> 480: instalar · install</h1>
+    <p>Para a placa com tela de toque de 4" 480×480 (ESP32-S3). O Ottobot com robô OLED (ESP32-C3) fica no <a href="../">outro instalador</a>.<br>
+    For the 4" 480×480 touch screen board (ESP32-S3). The OLED robot (ESP32-C3) has <a href="../">its own installer</a>.</p>
+  </div>
+
+  <section class="card">
+    <h2>A placa · The board</h2>
+    <table>
+      <tr><td>Placa · Board</td><td>GUITION <b>ESP32-4848S040</b> (“ESP32-S3 4848S040”, 4" smart panel) · <a href="https://pt.aliexpress.com/item/1005008214679682.html">a usada no projeto (AliExpress)</a></td></tr>
+      <tr><td>Chip</td><td>ESP32-S3, 2 × 240 MHz, 16 MB flash, 8 MB PSRAM, Wi-Fi + BLE</td></tr>
+      <tr><td>Tela · Screen</td><td>4" IPS 480 × 480, ST7701, RGB 16 bit</td></tr>
+      <tr><td>Toque · Touch</td><td>GT911 capacitivo, na própria tela (substitui o sensor da cabeça) · capacitive, on the screen itself</td></tr>
+      <tr><td>Som · Sound</td><td>alto-falante 4–8 Ω no conector SPK (NS4168, I2S) · speaker on the SPK connector</td></tr>
+      <tr><td>Giroscópio · Gyro</td><td>não tem (MPU6050 opcional) · none (optional MPU6050)</td></tr>
+      <tr><td>Posição · Position</td><td>cabo USB do lado direito · USB cable on the right</td></tr>
+    </table>
+  </section>
+
+  <div class="grid">
+    <section class="card" lang="pt-BR">
+      <span class="flag" aria-hidden="true">🇧🇷</span>
+      <h2>Português</h2>
+      <ol>
+        <li>Use o <b>Chrome</b> ou o <b>Edge</b> num computador.</li>
+        <li>Ligue a placa no computador pelo <b>USB-C</b>.</li>
+        <li>Toque em <b>Instalar</b>, escolha a porta <b>USB-SERIAL CH340</b> e confirme.</li>
+        <li>Na primeira vez, aceite <b>apagar o dispositivo</b>. Para atualizar, não apague (mantém ajustes e moedas).</li>
+        <li>Espere uns 3 minutos. Ela reinicia sozinha e o rosto aparece.</li>
+        <li>No celular, entre na rede <code>Ottobot-480</code> (senha <code>ottobot1</code>), abra <code>http://192.168.4.1</code>, baixe o app e coloque o Wi-Fi da casa.</li>
+      </ol>
+      <esp-web-install-button manifest="manifest.json">
+        <button class="btn" slot="activate">Instalar o Ottobot 480</button>
+        <span slot="unsupported">Este navegador não grava placas. Use o Chrome ou o Edge num computador.</span>
+        <span slot="not-allowed">Abra esta página pelo endereço https.</span>
+      </esp-web-install-button>
+    </section>
+
+    <section class="card" lang="en">
+      <span class="flag" aria-hidden="true">🇺🇸</span>
+      <h2>English</h2>
+      <ol>
+        <li>Use <b>Chrome</b> or <b>Edge</b> on a computer.</li>
+        <li>Plug the board into the computer over <b>USB-C</b>.</li>
+        <li>Click <b>Install</b>, pick the <b>USB-SERIAL CH340</b> port and confirm.</li>
+        <li>The first time, agree to <b>erase the device</b>. To update, do not erase (keeps settings and coins).</li>
+        <li>Wait about 3 minutes. It restarts by itself and the face shows up.</li>
+        <li>On your phone, join the <code>Ottobot-480</code> network (password <code>ottobot1</code>), open <code>http://192.168.4.1</code>, get the app and set your home Wi-Fi.</li>
+      </ol>
+      <p>The 480 firmware is in Portuguese for now.</p>
+    </section>
+  </div>
+
+  <p class="note">
+    Sem som? A placa vem com o amplificador desligado: mova os resistores de 0 Ω de <b>R25, R26, R27</b> para <b>R21, R22, R23</b>.
+    O jogo Diamond Rush (Gameloft) não vem no instalador; os outros 19 jogos, sim.<br>
+    No sound? The amplifier ships disconnected: move the 0 Ω resistors from <b>R25, R26, R27</b> to <b>R21, R22, R23</b>.
+    Diamond Rush (Gameloft) is not included; the other 19 games are.
+  </p>
+  <p>Ottobot é um remix do <a href="https://makerworld.com/pt/models/1941340">MONSTRIX</a> de Igor Belyi (CC BY-SA). · <a href="https://github.com/FelipeOtto20/ottobot#ottobot-com-tela-480-esp32-s3">GitHub</a></p>
+</main>
+</body>
+</html>

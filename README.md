@@ -17,7 +17,9 @@ Um robozinho de mesa emocional: dois olhos animados numa telinha OLED, um sensor
 
 **🇺🇸 English:** the robot and the app also come in English. See the [install guide in English](INSTALL.md).
 
-**🟦 Também existe uma versão com tela de toque colorida de 480 × 480 e o Diamond Rush original: [veja aqui](#ottobot-com-tela-480-esp32-s3)**
+**🇹🇷 Türkçe:** robot ve uygulama Türkçe de var. Robotu [web yükleyiciden](https://felipeotto20.github.io/ottobot/instalar/) **Türkçe kur** ile yükleyin; uygulama [son sürümdeki](https://github.com/FelipeOtto20/ottobot/releases/latest) `ottobot-tr.apk` dosyası.
+
+**🟦 Também existe uma versão com tela de toque colorida de 480 × 480 e o Diamond Rush original: [veja aqui](#ottobot-com-tela-480-esp32-s3) · [instalador próprio](https://felipeotto20.github.io/ottobot/instalar/480/)**
 
 ---
 
@@ -208,12 +210,27 @@ Uma segunda versão do Ottobot, numa placa pronta com tela colorida de toque. É
 
 | | |
 |---|---|
-| Placa | **GUITION ESP32-4848S040** (vendida como "ESP32-S3 4848S040", painel de parede de 4") |
+| Placa | **GUITION ESP32-4848S040** (vendida como "ESP32-S3 4848S040", painel de parede de 4"). A usada aqui foi [esta do AliExpress](https://pt.aliexpress.com/item/1005008214679682.html) |
 | Processador | ESP32-S3 de dois núcleos a 240 MHz, 16 MB de flash, 8 MB de PSRAM |
 | Tela | 4", IPS, 480 × 480, controlador ST7701 num barramento RGB de 16 bits (RGB565) |
 | Toque | capacitivo GT911 (I2C SDA 19 / SCL 45) |
 | Som | amplificador NS4168 (I2S) com conector para alto-falante de 4 a 8 Ω |
 | Outros | Wi-Fi, Bluetooth LE, USB-C (CH340) e microSD; algumas versões trazem 1 a 3 relés, que o Ottobot não usa |
+
+**Esta montagem**
+
+- A placa do AliExpress acima, sem caixa nem fios: a tela, o toque, o Wi-Fi e o amplificador já vêm nela.
+- **Alto-falante** pequeno ligado no conector SPK da placa (veja abaixo a troca dos resistores).
+- **Sem giroscópio**: nenhum MPU6050 ligado. Os jogos de inclinar viram setas na tela e a Batatinha frita sai do menu.
+- **Toque na própria tela**: no lugar do sensor TTP223 da cabeça, a tela inteira é a cabeça dele.
+- **Design novo dos jogos e dos olhos**: todos os mini jogos foram redesenhados coloridos para a tela inteira de 480 × 480, e os olhos e animações são os mesmos do OLED, ampliados com bordas suavizadas e degradê azul.
+
+**Instalar**
+
+- **[Instalador web da tela 480](https://felipeotto20.github.io/ottobot/instalar/480/)**: Chrome ou Edge, cabo USB-C, porta **USB-SERIAL CH340**. É separado do instalador do OLED.
+- Ou baixe o firmware completo na versão [Ottobot 480 · firmware 54](https://github.com/FelipeOtto20/ottobot/releases/tag/s3-480-fw54): `ottobot-480-completo.zip` traz as 4 partes com os endereços e o `ottobot-480-merged.bin` para gravar de uma vez em 0x0.
+- Código: pasta `ottobottelamaior/` (abra `ottobottelamaior.ino` no Arduino IDE). Placa **ESP32S3 Dev Module**, Flash 16 MB QIO, PSRAM **OPI**, partição **16M Flash (3MB APP/9.9MB FATFS)**, USB Mode Hardware CDC; biblioteca **GFX Library for Arduino** (Arduino_GFX) 1.6.9.
+- Por enquanto o firmware da tela 480 só existe em português.
 
 **Como funciona**
 
@@ -243,7 +260,7 @@ A placa sai de fábrica com o amplificador desligado do ESP32. Para ter som, mov
 | Menu | toque desce, segurar escolhe | itens tocáveis |
 | Brilho | — | 100% de dia, 70% à noite |
 | Jogo exclusivo | — | Diamond Rush original (abaixo) |
-| Atualizações | pelo app (estas versões do GitHub) | pelo cabo USB; o app nunca oferece o firmware do OLED para ela |
+| Atualizações | pelo app (estas versões do GitHub) | pelo cabo USB ([instalador web próprio](https://felipeotto20.github.io/ottobot/instalar/480/)); o app nunca oferece o firmware do OLED para ela |
 
 **Firmwares diferentes**
 
@@ -260,7 +277,7 @@ A tela 480 guarda **dois firmwares na mesma flash** e liga sempre pelo Ottobot:
 
 Ao escolher **Jogos › Diamond Rush**, o Ottobot marca o firmware do jogo para a próxima partida e reinicia. O jogo, assim que abre, já marca o Ottobot de volta: **SAIR**, a opção de sair do jogo ou qualquer reinício voltam ao Ottobot. Enquanto o jogo está aberto, o app não muda configurações (elas são do Ottobot) e avisa isso.
 
-Os dois firmwares são gravados pelo cabo USB. O Diamond Rush é da Gameloft e não é distribuído aqui.
+Os dois firmwares são gravados pelo cabo USB. O Diamond Rush é da Gameloft e não é distribuído aqui: o instalador grava só o Ottobot, e sem o jogo na placa o item **Diamond Rush** some do menu.
 
 **Exclusivo da tela 480: Diamond Rush**
 
@@ -300,7 +317,9 @@ Bibliotecas: Adafruit SSD1306 e GFX, [FluxGarage RoboEyes](https://github.com/Fl
 | `app/` | app Android (WebView + Java, montado sem Gradle por `build-apk.js`) |
 | `ottobot-lab.html` | simulador e catálogo de telas (o mesmo do site) |
 | `en.cjs`, `en-app.cjs` | traduções para inglês |
-| `docs/instalar/` | instalador web (ESP Web Tools) |
+| `ottobot_tr/`, `tr.cjs`, `tr-map.json` | firmware em turco, gerado por `node build-en.cjs --tr` a partir das frases em inglês (não edite à mão) |
+| `ottobottelamaior/` | firmware da tela 480 (ESP32-S3), compilado por `build-s3.cjs` |
+| `docs/instalar/` | instalador web (ESP Web Tools); `docs/instalar/480/` é o da tela 480 |
 
 ## Conectar
 

@@ -1,6 +1,7 @@
 // Builds the Android app (app/) into ottobot.apk with the plain SDK tools (no Gradle), then ottobot_apk.h so the
 // robot serves it at http://ottobot.local/ottobot.apk. Run: node build-apk.js   (JDK 17+ and the Android SDK)
 // English: node build-en.cjs && node build-apk.js --en   (builds the translated copy into ottobot-en.apk + ottobot_en/)
+// Turkish: node build-en.cjs --tr && node build-apk.js --tr   (ottobot-tr.apk + ottobot_tr/)
 // Steps: screen catalog from the robot page -> aapt2 (resources, manifest, assets) -> javac -> R8 -> signing.
 const fs = require('fs');
 const path = require('path');
@@ -9,13 +10,14 @@ const { execFileSync } = require('child_process');
 
 const VERSION_CODE = 59, VERSION_NAME = '5.16';  // unlimited robots, each told apart by his id (name, Ottobot-XXXX), OLED without MPU
 const AAB = process.argv.includes('--aab');  // Google Play: node build-apk.js --aab
-const EN = process.argv.includes('--en');  // the English copy made by build-en.cjs
+const LANG = ['en', 'tr'].find(l => process.argv.includes('--' + l));  // a translated copy made by build-en.cjs
+const SFX = LANG ? '-' + LANG : '';
 const SDK = process.env.ANDROID_HOME || path.join(process.env.LOCALAPPDATA, 'Android', 'Sdk');
 const newest = dir => fs.readdirSync(dir).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).pop();
 const BT = path.join(SDK, 'build-tools', newest(path.join(SDK, 'build-tools')));
 const JAR = path.join(SDK, 'platforms', newest(path.join(SDK, 'platforms')), 'android.jar');
-const APP = EN ? path.join(__dirname, '.ottobot-build', 'app-en') : path.join(__dirname, 'app');
-const OUT = path.join(__dirname, '.ottobot-build', (AAB ? 'aab' : 'apk') + (EN ? '-en' : ''));
+const APP = LANG ? path.join(__dirname, '.ottobot-build', 'app' + SFX) : path.join(__dirname, 'app');
+const OUT = path.join(__dirname, '.ottobot-build', (AAB ? 'aab' : 'apk') + SFX);
 const KEY = path.join(__dirname, 'app', 'ottobot.keystore'), PASS = 'ottobot';  // keep this file: updates must be signed with the same key
 const BUNDLETOOL = process.env.BUNDLETOOL_JAR || path.join(__dirname, '.ottobot-build', 'bundletool.jar');
 if (AAB && !fs.existsSync(BUNDLETOOL)) throw new Error('Set BUNDLETOOL_JAR to the official bundletool-all.jar');
@@ -30,7 +32,7 @@ function run(cmd, args, cwd) {
 const files = (dir, ext) => fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith(ext)).map(f => path.join(dir, f));
 
 // 1. Screen catalog: the same SCENES + encode() the robot page uses, so the app sends identical screen lines
-const page = fs.readFileSync(EN ? path.join(__dirname, '.ottobot-build', 'lab-en.html') : path.join(__dirname, 'ottobot-lab.html'), 'utf8');
+const page = fs.readFileSync(LANG ? path.join(__dirname, '.ottobot-build', 'lab' + SFX + '.html') : path.join(__dirname, 'ottobot-lab.html'), 'utf8');
 const grab = re => { const m = page.match(re); if (!m) throw new Error('not found in ottobot-lab.html: ' + re); return m[0]; };
 const code = [/const DEFAULT=0,[^\n]*\n/, /const FX=\{[^\n]*\n/, /const BASE=\{[^\n]*\n/, /function encode\(key,d\)\{[\s\S]*?\n\}\n/, /const SCENES=\[[\s\S]*?\n\];\n/]
   .map(grab).join('') + 'SCENES.map(x=>({key:x.key,name:x.name,desc:x.desc,line:encode(x.key,{...BASE,...x.s})}))';
@@ -50,7 +52,7 @@ const boot = [JAR, tool('core-lambda-stubs.jar')].join(path.delimiter);  // andr
 run('javac', ['-source', '8', '-target', '8', '-bootclasspath', boot, '-Xlint:-options', '-encoding', 'UTF-8',
   '-d', path.join(OUT, 'classes'), ...files(path.join(APP, 'java'), '.java'), ...files(path.join(OUT, 'gen'), '.java')]);
 run('jar', ['cf', path.join(OUT, 'classes.jar'), '-C', path.join(OUT, 'classes'), '.']);
-const mapping = path.join(__dirname, `ottobot-r8-mapping-v${VERSION_CODE}${EN ? '-en' : ''}.txt`);
+const mapping = path.join(__dirname, `ottobot-r8-mapping-v${VERSION_CODE}${SFX}.txt`);
 run('java', ['-cp', tool('lib/d8.jar'), 'com.android.tools.r8.R8', '--release', '--min-api', '31',
   '--lib', JAR, '--lib', tool('core-lambda-stubs.jar'),
   '--pg-conf', path.join(APP, 'proguard-rules.pro'), '--pg-conf', path.join(OUT, 'aapt-rules.pro'),
@@ -83,7 +85,7 @@ if (!fs.existsSync(KEY)) {
   run('keytool', ['-genkeypair', '-keystore', KEY, '-storepass', PASS, '-keypass', PASS, '-alias', 'ottobot',
     '-keyalg', 'RSA', '-keysize', '2048', '-validity', '20000', '-dname', 'CN=Ottobot']);
 }
-const apk = path.join(__dirname, EN ? 'ottobot-en.apk' : 'ottobot.apk');
+const apk = path.join(__dirname, 'ottobot' + SFX + '.apk');
 run(tool('apksigner.bat'), ['sign', '--ks', KEY, '--ks-pass', 'pass:' + PASS, '--key-pass', 'pass:' + PASS, '--out', apk, path.join(OUT, 'aligned.apk')]);
 run(tool('apksigner.bat'), ['verify', apk]);
 
@@ -91,7 +93,7 @@ run(tool('apksigner.bat'), ['verify', apk]);
 const bytes = fs.readFileSync(apk);
 const rows = [];
 for (let i = 0; i < bytes.length; i += 24) rows.push('  ' + [...bytes.subarray(i, i + 24)].map(b => '0x' + b.toString(16).padStart(2, '0')).join(', '));
-fs.writeFileSync(path.join(__dirname, EN ? 'ottobot_en' : 'ottobot', 'ottobot_apk.h'),
+fs.writeFileSync(path.join(__dirname, LANG ? 'ottobot_' + LANG : 'ottobot', 'ottobot_apk.h'),
   '// Generated by build-apk.js from app/ - do not edit by hand\n#pragma once\n' +
   `#define APK_VERSION ${VERSION_CODE}\n` +
   'const uint8_t APK[] PROGMEM = {\n' + rows.join(',\n') + '\n};\n' +
